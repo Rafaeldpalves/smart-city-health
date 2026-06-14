@@ -1,0 +1,36 @@
+# 🏥 Smart City Health - Monitoramento de Geladeiras IoT
+
+Este projeto é um sistema de monitoramento em tempo real para geladeiras de vacinas e medicamentos em postos de saúde, focado em garantir a segurança térmica dos insumos de saúde em uma Smart City. 
+
+O sistema utiliza uma arquitetura com banco de dados NoSQL (MongoDB) otimizado para IoT, um servidor Backend em Node.js e um aplicativo Mobile construído com React Native e Expo.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* **Mobile:** React Native, Expo Go, React Native Chart Kit (para gráficos).
+* **Backend:** Node.js, Express.
+* **Banco de Dados:** MongoDB (com modelagem de dados por time-series/bucketing).
+* **Testes de API:** Insomnia / Postman.
+
+---
+
+## 📐 Modelagem do Banco de Dados (IoT Bucketing)
+
+Para evitar que o banco de dados fique sobrecarregado com milhares de registros individuais (já que sensores IoT enviam dados a cada poucos segundos), foi utilizada a estratégia de **Bucketing**. 
+
+Os dados são agrupados em um documento por **geladeira** e por **janela de hora**. 
+
+### Exemplo de Estrutura no MongoDB:
+```json
+{
+  "_id": "6a2e304d746fc3cc9d6ff280",
+  "geladeira_id": "posto_centro_01",
+  "data_hora_bucket": "2026-06-14T04:00:00.000Z",
+  "quantidade_leituras": 4,
+  "leituras": [
+    { "timestamp": "2026-06-14T04:38:36.923Z", "temperatura": 4.5 },
+    { "timestamp": "2026-06-14T04:39:48.353Z", "temperatura": 4.8 },
+    { "timestamp": "2026-06-14T04:40:09.726Z", "temperatura": 5.3 }
+  ]
+}
